@@ -128,6 +128,9 @@
 #ifndef DEFAULT_LOCK_HOTKEYS
     #define DEFAULT_LOCK_HOTKEYS false
 #endif
+#ifndef DEFAULT_STOCK_LED_HOTKEYS
+    #define DEFAULT_STOCK_LED_HOTKEYS true
+#endif
 #ifndef DEFAULT_PS4CONTROLLER_TYPE
     #define DEFAULT_PS4CONTROLLER_TYPE PS4_CONTROLLER
 #endif
@@ -500,6 +503,7 @@ void ConfigUtils::initUnsetPropertiesWithDefaults(Config& config)
     INIT_UNSET_PROPERTY(config.gamepadOptions, invertXAxis, false);
     INIT_UNSET_PROPERTY(config.gamepadOptions, switchTpShareForDs4, false);
     INIT_UNSET_PROPERTY(config.gamepadOptions, lockHotkeys, DEFAULT_LOCK_HOTKEYS);
+    INIT_UNSET_PROPERTY(config.gamepadOptions, stockLedHotkeys, DEFAULT_STOCK_LED_HOTKEYS);
     INIT_UNSET_PROPERTY(config.gamepadOptions, fourWayMode, false);
     INIT_UNSET_PROPERTY(config.gamepadOptions, profileNumber, 1);
     INIT_UNSET_PROPERTY(config.gamepadOptions, ps4ControllerType, DEFAULT_PS4CONTROLLER_TYPE);

@@ -145,6 +145,8 @@ private:
 
   bool IncreaseProfile();
   bool DecreaseProfile();
+  bool SelectProfile(int8_t profileIndex);
+  bool ToggleLeds();
 
   uint8_t brightnessMax; //0-255
   uint8_t brightnessStepValue; //0-10
@@ -181,6 +183,7 @@ private:
   //Testing/webconfig
   AnimationStationTestMode TestMode;
   int8_t savedProfileIndex;
+  int8_t lastProfileIndex = -1;
   bool bTestModeChangeRequested;
   int TestModePinOrNonButtonIndex;
   bool TestModeLightIsNonButton;

@@ -97,6 +97,7 @@ message GamepadOptions
     optional bool advancedSOCDEnabled = 67;
     optional bool keyboardInterfaceEnabled = 68;
     optional KeyboardInterfaceXInputMode keyboardInterfaceXInputMode = 69;
+    optional bool stockLedHotkeys = 70;
 }
 
 message KeyboardMapping

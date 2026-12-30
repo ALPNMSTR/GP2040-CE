@@ -487,6 +487,7 @@ app.get('/api/getGamepadOptions', (req, res) => {
 		switchTpShareForDs4: 0,
 		forcedSetupMode: 0,
 		lockHotkeys: 0,
+		stockLedHotkeys: 1,
 		fourWayMode: 0,
 		fnButtonPin: -1,
 		profileNumber: 2,

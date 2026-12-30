@@ -38,6 +38,7 @@ export default {
 		'Der Schieberegler <strong>Fn</strong> bietet eine zuweisbare Funktionstaste auf der <link_pinmap>Pin-Zuweisungen</link_pinmap>-Seite. Durch Auswahl der <strong>Fn</strong>-Schieberegleroption muss die Funktionstaste zusammen mit den ausgewählten Hotkey-Einstellungen gehalten werden.<br />Wählen Sie außerdem <strong>None</strong> aus dem Dropdown-Menü, um einer Taste keine Zuordnung zuzuweisen.',
 	'hotkey-settings-warning':
 		'Funktionstaste ist nicht zugewiesen. Der Fn Schieberegler wird deaktiviert.',
+	'stock-led-hotkeys-label': 'Feste LED-Hotkeys',
 	'hotkey-actions': {
 		'no-action': 'Keine Aktion',
 		'dpad-digital': 'Dpad Digital',
@@ -77,6 +78,18 @@ export default {
 		'load-profile-6': 'Lade Profil #6',
 		'next-profile': 'Nächstes Profil',
 		'reboot-default': 'GP2040-CE Neustarten',
+		'leds-profile-1': 'Lade LED-Profil #1',
+		'leds-profile-2': 'Lade LED-Profil #2',
+		'leds-profile-3': 'Lade LED-Profil #3',
+		'leds-profile-4': 'Lade LED-Profil #4',
+		'leds-on-off': 'LEDs ein/aus',
+		'leds-profile-up': 'Nächstes LED-Profil',
+		'leds-profile-down': 'Vorheriges LED-Profil',
+		'leds-brightness-up': 'LED-Helligkeit erhöhen',
+		'leds-brightness-down': 'LED-Helligkeit verringern',
+		'leds-parameter-cycle': 'LED-Ruheanimation: Tempo wechseln',
+		'leds-press-parameter-cycle': 'LED-Drückanimation: Tempo wechseln',
+		'leds-case-parameter-cycle': 'LED-Gehäuseanimation: Tempo wechseln',
 	},
 	'forced-setup-mode-label': 'Erzwungener Einrichtungsmodus',
 	'forced-setup-mode-options': {

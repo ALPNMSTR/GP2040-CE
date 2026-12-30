@@ -262,6 +262,7 @@ void NeoPicoLEDAddon::setup() {
 	configureLEDs();
 
 	EventManager::getInstance().registerEventHandler(GP_EVENT_SYSTEM_REBOOT, GPEVENT_CALLBACK(this->handleSystemReboot(event)), this);
+	EventManager::getInstance().registerEventHandler(GP_EVENT_LED_HOTKEY, GPEVENT_CALLBACK(this->handleLEDHotkey(event)), this);
 
 	// Host Lighting reads this layout while its interface exists; it is
 	// final before core 0 starts USB
@@ -335,7 +336,12 @@ void NeoPicoLEDAddon::process()
     }
 
 	//Check for button combos that change animation settings
-	GamepadHotkey action = ProcessAnimationHotkeys(gamepad);
+	GamepadHotkey slotAction = TakeHotkeySlotAction();
+	GamepadHotkey action = Storage::getInstance().getGamepadOptions().stockLedHotkeys
+		? ProcessAnimationHotkeys(gamepad)
+		: HOTKEY_LEDS_NONE;
+	if (action == HOTKEY_LEDS_NONE)
+		action = slotAction;
 	AnimStation.HandleEvent(action);
 
 	//Check each light's own input (GPIO pin or HE sensor) so inputs sharing a gamepad button light separately
@@ -949,6 +955,21 @@ GamepadHotkey NeoPicoLEDAddon::ProcessAnimationHotkeys(Gamepad *gamepad)
 void NeoPicoLEDAddon::handleSystemReboot(GPEvent* e) {
 	neopico.Clear();
 	neopico.Show();
+}
+
+void NeoPicoLEDAddon::handleLEDHotkey(GPEvent* e) {
+	hotkeySlotAction = ((GPLEDHotkeyEvent*)e)->action;
+	__mem_fence_release();
+	hotkeySlotCount = hotkeySlotCount + 1;
+}
+
+GamepadHotkey NeoPicoLEDAddon::TakeHotkeySlotAction() {
+	uint32_t count = hotkeySlotCount;
+	if (count == hotkeySlotCountHandled)
+		return HOTKEY_LEDS_NONE;
+	__mem_fence_acquire();
+	hotkeySlotCountHandled = count;
+	return hotkeySlotAction;
 }
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////

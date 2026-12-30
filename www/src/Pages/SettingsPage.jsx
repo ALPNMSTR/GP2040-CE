@@ -825,6 +825,18 @@ const HOTKEY_ACTIONS = [
 	{ labelKey: 'hotkey-actions.absolute-analog-7', value: 98 },
 	{ labelKey: 'hotkey-actions.absolute-analog-8', value: 99 },
 	{ labelKey: 'hotkey-actions.absolute-analog-9', value: 100 },
+	{ labelKey: 'hotkey-actions.leds-profile-1', value: 101 },
+	{ labelKey: 'hotkey-actions.leds-profile-2', value: 102 },
+	{ labelKey: 'hotkey-actions.leds-profile-3', value: 103 },
+	{ labelKey: 'hotkey-actions.leds-profile-4', value: 104 },
+	{ labelKey: 'hotkey-actions.leds-on-off', value: 105 },
+	{ labelKey: 'hotkey-actions.leds-profile-up', value: 52 },
+	{ labelKey: 'hotkey-actions.leds-profile-down', value: 53 },
+	{ labelKey: 'hotkey-actions.leds-brightness-up', value: 58 },
+	{ labelKey: 'hotkey-actions.leds-brightness-down', value: 59 },
+	{ labelKey: 'hotkey-actions.leds-parameter-cycle', value: 56 },
+	{ labelKey: 'hotkey-actions.leds-press-parameter-cycle', value: 54 },
+	{ labelKey: 'hotkey-actions.leds-case-parameter-cycle', value: 55 },
 ];
 
 const FORCED_SETUP_MODES = [
@@ -1011,6 +1023,7 @@ const schema = yup.object().shape({
 		.oneOf(FORCED_SETUP_MODES.map((o) => o.value))
 		.label('SOCD Cleaning Mode'),
 	lockHotkeys: yup.number().required().label('Lock Hotkeys'),
+	stockLedHotkeys: yup.number().required().label('Stock LED Hotkeys'),
 	fourWayMode: yup.number().required().label('4-Way Joystick Mode'),
 	profileNumber: yup.number().required().label('Profile Number'),
 	ps4AuthType: yup
@@ -1119,6 +1132,8 @@ const FormContext = ({ setButtonLabels, setKeyMappings }) => {
 		if (!!values.forcedSetupMode)
 			values.forcedSetupMode = parseInt(values.forcedSetupMode);
 		if (!!values.lockHotkeys) values.lockHotkeys = parseInt(values.lockHotkeys);
+		if (!!values.stockLedHotkeys)
+			values.stockLedHotkeys = parseInt(values.stockLedHotkeys);
 		if (!!values.fourWayMode) values.fourWayMode = parseInt(values.fourWayMode);
 		if (!!values.profileNumber)
 			values.profileNumber = parseInt(values.profileNumber);
@@ -3478,6 +3493,19 @@ export default function SettingsPage() {
 															setFieldValue(
 																'lockHotkeys',
 																e.target.checked ? 0 : 1,
+															);
+														}}
+													/>
+													<Form.Check
+														label={t('SettingsPage:stock-led-hotkeys-label')}
+														type="switch"
+														id="StockLedHotkeys"
+														reverse
+														checked={Boolean(values.stockLedHotkeys)}
+														onChange={(e) => {
+															setFieldValue(
+																'stockLedHotkeys',
+																e.target.checked ? 1 : 0,
 															);
 														}}
 													/>

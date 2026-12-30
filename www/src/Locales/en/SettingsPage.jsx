@@ -240,6 +240,7 @@ export default {
 		'The <strong>Fn</strong> slider provides a mappable Function button in the <link_pinmap>Pin Mapping</link_pinmap> page. By selecting the <strong>Fn</strong> slider option, the Function button must be held along with the selected hotkey settings. <br /> Additionally, select <strong>None</strong> from the dropdown to unassign any button.',
 	'hotkey-settings-warning':
 		'Function button is not mapped. The Fn slider will be disabled.',
+	'stock-led-hotkeys-label': 'Stock LED hotkeys',
 	'hotkey-actions': {
 		'no-action': 'No Action',
 		'dpad-digital': 'Dpad Digital',
@@ -322,6 +323,18 @@ export default {
 		'absolute-analog-7': 'Absolute Analog 7',
 		'absolute-analog-8': 'Absolute Analog 8',
 		'absolute-analog-9': 'Absolute Analog 9',
+		'leds-profile-1': 'Load LED Profile #1',
+		'leds-profile-2': 'Load LED Profile #2',
+		'leds-profile-3': 'Load LED Profile #3',
+		'leds-profile-4': 'Load LED Profile #4',
+		'leds-on-off': 'Toggle LEDs On/Off',
+		'leds-profile-up': 'Next LED Profile',
+		'leds-profile-down': 'Previous LED Profile',
+		'leds-brightness-up': 'LED Brightness Up',
+		'leds-brightness-down': 'LED Brightness Down',
+		'leds-parameter-cycle': 'Cycle LED Idle Animation Speed',
+		'leds-press-parameter-cycle': 'Cycle LED Pressed Animation Speed',
+		'leds-case-parameter-cycle': 'Cycle LED Case Animation Speed',
 	},
 	'forced-setup-mode-label': 'Forced Setup Mode',
 	'forced-setup-mode-options': {

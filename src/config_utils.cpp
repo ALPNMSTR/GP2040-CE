@@ -2680,14 +2680,16 @@ bool ConfigUtils::save(Config& config)
 
     // An LED preview runs on the test profile; save the user's profile instead
     AnimationStation& animStation = AnimationStation::getInstance();
+    const bool previewActive = animStation.IsTestModeActive();
     const int32_t activeProfileIndex = config.animationOptions.baseProfileIndex;
-    if (animStation.IsTestModeActive())
+    if (previewActive)
         config.animationOptions.baseProfileIndex = animStation.GetSavedMode();
 
     // Encode the data directly into the cache of FlashPROM
     pb_ostream_t outputStream = pb_ostream_from_buffer(EEPROM.writeCache, EEPROM_SIZE_BYTES - sizeof(ConfigFooter));
     const bool encoded = pb_encode(&outputStream, Config_fields, &config);
-    config.animationOptions.baseProfileIndex = activeProfileIndex;
+    if (previewActive)
+        config.animationOptions.baseProfileIndex = activeProfileIndex;
     if (!encoded)
     {
         return false;
